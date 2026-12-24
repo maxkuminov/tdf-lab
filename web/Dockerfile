@@ -12,7 +12,7 @@
 #  be writable (emptyDir / tmpfs).
 # =============================================================================
 
-FROM node:26-alpine@sha256:86e5f875d14818ce8131f24a3e8936c20694140045b8f03b645e60534852424e AS build
+FROM node:26-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33 AS build
 WORKDIR /src
 COPY webapp/package.json webapp/package-lock.json ./
 RUN npm ci --no-audit --no-fund
