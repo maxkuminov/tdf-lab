@@ -18,6 +18,9 @@ ENV NODE_ENV=production \
     HOME=/tmp \
     PORT=3000 \
     DATA_DIR=/data
+# Same as web/Dockerfile: the base is pinned by digest and Alpine ships fixes faster than it is
+# rebuilt, so take them at build time (the Trivy gate fails on any fixable HIGH/CRITICAL).
+RUN apk upgrade --no-cache
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --omit=dev --no-audit --no-fund \
