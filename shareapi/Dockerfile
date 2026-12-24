@@ -10,7 +10,7 @@
 #  Runs as uid 10001 with a read-only root filesystem; DATA_DIR (/data) is the
 #  only thing it writes and must be a volume. HOME=/tmp for node's own needs.
 # =============================================================================
-FROM node:26-alpine@sha256:86e5f875d14818ce8131f24a3e8936c20694140045b8f03b645e60534852424e
+FROM node:26-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33
 LABEL org.opencontainers.image.title="tdf-lab-share-api" \
       org.opencontainers.image.description="TDF Lab share API: stores sealed .tdf files, never plaintext" \
       org.opencontainers.image.licenses="MIT"
